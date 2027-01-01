@@ -587,25 +587,69 @@
   line-height: 1.4;
 }
 
-/* A solid black pill, not translucent white glass — same reasoning as
-   the badges above (the light field needs a dark, opaque element to
-   still read as floating on it), and it doubles as this page's version
-   of the black "Get the app" card PayPal uses on its own hero. */
-.mpw-banner__store-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+/* Store buttons under the stats card — solid black so they still read as
+   buttons on the blue field. */
+.mpw-banner__stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
   margin-top: 28px;
-  padding: 9px 16px;
-  border-radius: 100px;
-  background: var(--mpw-black);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
 }
 
-.mpw-banner__store-note svg {
+.mpw-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 184px;
+  padding: 10px 20px 10px 16px;
+  border-radius: 14px;
+  background: var(--mpw-black);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+
+a.mpw-store {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.mpw-store:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(1, 2, 46, 0.35);
+}
+
+a.mpw-store:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.mpw-store--upcoming {
+  cursor: default;
+}
+
+.mpw-store img {
   flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+}
+
+.mpw-store__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.mpw-store__text small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d5d9e4;
+}
+
+.mpw-store__text strong {
+  font-size: 17px;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -2692,9 +2736,8 @@ a.mpw-enquiry__contact-value:hover {
     border-left: 0;
     padding: 0 8px;
   }
-  .mpw-banner__store-note {
-    font-size: 12px;
-    text-align: center;
+  .mpw-banner__stores {
+    gap: 10px;
   }
   .mpw-form__row {
     grid-template-columns: 1fr;

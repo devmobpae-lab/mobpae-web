@@ -6,7 +6,6 @@ import {
   Briefcase,
   Building2,
   Check,
-  Download,
   Factory,
   FileCheck2,
   HandCoins,
@@ -30,6 +29,9 @@ import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import "./home.css";
+
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.mobpae.app";
 
 const API_BASE = (
   (import.meta.env.VITE_API_BASE_URL as string | undefined) || ""
@@ -514,10 +516,38 @@ export function HomePage() {
                 <span>HR-controlled approvals</span>
               </div>
             </div>
-            <span className="mpw-banner__store-note">
-              <Download size={15} aria-hidden="true" />
-              Available on the App Store &amp; Google Play soon
-            </span>
+            <div className="mpw-banner__stores">
+              <a
+                className="mpw-store"
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/store/google-play.png"
+                  alt=""
+                  width={30}
+                  height={30}
+                />
+                <span className="mpw-store__text">
+                  <small>Get it on</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+              {/* Not a link until the iOS app is published. */}
+              <div className="mpw-store mpw-store--upcoming">
+                <img
+                  src="/store/app-store.png"
+                  alt=""
+                  width={30}
+                  height={30}
+                />
+                <span className="mpw-store__text">
+                  <small>Upcoming on</small>
+                  <strong>App Store</strong>
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* A wide, shallow arc across the very bottom of the hero — the
